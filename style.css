@@ -1,0 +1,404 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: montserrat;
+    color: #fff;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+#cursor {
+    width: 20px;
+    height: 20px;
+    background-color: #95c11e;
+    border-radius: 50%;
+    position: fixed;
+    z-index: 99;
+}
+
+#cursor-blur {
+    width: 300px;
+    height: 300px;
+    background-color: #83a81c54;
+    border-radius: 50%;
+    position: fixed;
+    filter: blur(40px);
+    z-index: 9;
+}
+
+#nav {
+    height: 145px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 150px;
+    gap: 50px;
+    justify-content: flex-start;
+    position: fixed;
+    z-index: 99;
+}
+
+#nav img {
+    height: 75px;
+}
+
+#nav h4 {
+    text-transform: uppercase;
+    font-weight: 500px;
+}
+
+video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: fixed;
+    z-index: -1;
+}
+
+
+#main {
+    position: relative;
+    background-color: rgb(0, 0, 0, 0.37);
+
+}
+
+#page1 {
+    min-height: 100vh; /* better than height */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative; /* IMPORTANT */
+    z-index: 10;
+}
+
+#page1 h1 {
+    font-size: 140px;
+    font-weight: 900;
+    text-transform: uppercase;
+    position: relative;
+    line-height: 1.1; /* better spacing */
+}
+
+/* Outline Effect */
+#page1 h1::before {
+    content: "Eat. Drink. Play.";
+    position: absolute;
+    color: transparent;
+    top: -5px;
+    left: -5px;
+    -webkit-text-stroke: 2px #95c11e;
+    z-index: -1;
+}
+
+#page1 h2 {
+    font-size: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+#page1 p {
+    font-size: 18px;
+    font-weight: 500;
+    width: 40%;
+    line-height: 1.6;
+    color: #ccc; /* better readability */
+}
+
+#page2 {
+    min-height: 100vh; /* better than fixed height */
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+/* SCROLLER */
+#scroller {
+    white-space: nowrap;
+    overflow-x: hidden; /* auto ki jagah hidden better */
+    overflow-y: hidden;
+    position: relative;
+    z-index: 10;
+    padding: 20px 0;
+}
+
+/* Hide scrollbar */
+#scroller::-webkit-scrollbar {
+    display: none;
+}
+
+/* Scrolling wrapper */
+#scroller-in {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll 20s linear infinite;
+}
+
+/* Text */
+#scroller h4 {
+    display: inline-block;
+    font-size: 100px;
+    font-weight: 900;
+    margin-right: 40px;
+    -webkit-text-stroke: 2px #95c11e;
+    text-transform: uppercase;
+    color: transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover effect */
+#scroller h4:hover {
+    color: #95c11e;
+}
+
+/* Infinite smooth scroll */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ABOUT SECTION */
+
+#about-us {
+    min-height: 40vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px;
+    margin-top: 80px;
+    gap: 40px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Images */
+#about-us img {
+    height: 200px;
+    width: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.4s ease;
+}
+
+#about-us img:hover {
+    transform: scale(1.1);
+}
+
+/* Text Section */
+#about-us-in {
+    width: 50%;
+    text-align: center;
+}
+
+#about-us-in h3 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+#about-us-in p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+#note {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #aaa;
+}
+
+/* CARD SECTION */
+#card-container {
+    min-height: 100vh;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 70px;
+    padding: 50px;
+}
+
+#card-container .card {
+    height: 450px;
+    width: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+#card-container .card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+#card-container .card:hover img {
+    transform: scale(1.1);
+}
+
+#card-container .card h3 {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 25px;
+}
+
+/* HERO SECTION */
+#hero {
+    min-height: 55vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to left bottom, #12b612, #ACE022);
+    padding: 20px;
+}
+
+#hero img {
+    height: 350px;
+    width: 200px;
+    object-fit: cover;
+}
+
+#hero h3 {
+    font-size: 28px;
+    text-align: center;
+    color: black;
+    font-weight: 800;
+}
+
+#page3 {
+    min-height: 100vh;
+    width: 100%;
+    background-color: #000;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#page3 #food {
+    width: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* Image Section */
+#page3 #pic {
+    width: 50%;
+}
+
+#page3 #pic img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: transform 0.5s ease;
+}
+
+#page3 #pic img:hover {
+    transform: scale(1.05);
+}
+
+/* Text Section */
+#page3 #foodInfo {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#page3 #foodInfo h3 {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #95c11e;
+}
+
+#page3 #foodInfo p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+/* Button */
+#page3 #foodInfo button {
+    width: fit-content;
+    padding: 12px 25px;
+    background-color: #95c11e;
+    color: #000;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#page3 #foodInfo button:hover {
+    background-color: #fff;
+    transform: scale(1.05);
+}
+
+
+#footer {
+    min-height: 40vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 100px;
+    background: linear-gradient(to left bottom, #12b612, #ACE022);
+    flex-wrap: wrap; /* responsive ke liye */
+    gap: 40px;
+}
+
+/* Logo */
+#footer img {
+    height: 100px;
+}
+
+/* Headings */
+#footer h3 {
+    font-size: 24px;
+    color: black;
+    max-width: 200px;
+    line-height: 1.4;
+}
+
+/* Address / Info */
+#footer h4 {
+    font-size: 18px;
+    color: black;
+    max-width: 250px;
+    line-height: 1.5;
+}
+
+/* Extra text (better use span instead of p inside h4) */
+#footer span {
+    display: block;
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
